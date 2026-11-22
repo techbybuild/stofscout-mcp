@@ -1,0 +1,4 @@
+# Licensing
+
+- Documentation, examples, configuration files, and workflow scripts in this repository are licensed under the **MIT License** (Copyright (c) 2026 Tech by Build).
+- The dataset in `data/robotstofzuiger-marktcijfers.csv` (sourced from https://stofscout.nl/cijfers/csv) is licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**: https://creativecommons.org/licenses/by/4.0/. Please cite **Stofscout.nl** (`https://stofscout.nl/cijfers`) when reusing the figures.

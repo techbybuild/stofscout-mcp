@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.techbybuild/stofscout-mcp",
+  "title": "Stofscout — Dutch Robot Vacuum Prices, Specs & Parts",
+  "description": "Live Dutch robot vacuum prices (incl. shipping), verified specs, deals, comparisons & spare parts.",
+  "websiteUrl": "https://stofscout.nl",
+  "repository": {
+    "url": "https://github.com/techbybuild/stofscout-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://stofscout.nl/mcp"
+    }
+  ]
+}
