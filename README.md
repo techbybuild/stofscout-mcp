@@ -25,11 +25,10 @@ Use the read-only REST API under `/api/v1` with no API key. The sandbox at `/api
 curl -fsS 'https://stofscout.nl/api/v1/sandbox/model?slug=voorbeeld-a'
 ```
 
-Install the official CLI from this Homebrew tap and try the sandbox.
+Install the official CLI from the [Stofscout Homebrew tap](https://github.com/techbybuild/homebrew-stofscout) and try the sandbox.
 
 ```sh
-brew tap techbybuild/stofscout-mcp https://github.com/techbybuild/stofscout-mcp
-brew install techbybuild/stofscout-mcp/stofscout
+brew install techbybuild/stofscout/stofscout
 stofscout --sandbox model slug=voorbeeld-a
 ```
 
