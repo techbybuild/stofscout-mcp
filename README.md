@@ -5,6 +5,9 @@ Live Dutch robot vacuum price comparison across Dutch web shops, with daily pric
 - **Website:** https://stofscout.nl
 - **Remote MCP Server (Streamable HTTP):** `https://stofscout.nl/mcp`
 - **MCP Server Card:** https://stofscout.nl/.well-known/mcp/server-card.json
+- [Stofscout API documentation and sandbox](https://stofscout.nl/developers)
+- [Stofscout MCP setup](https://stofscout.nl/developers/mcp)
+- [Stofscout CLI documentation](https://stofscout.nl/developers/cli)
 - **OpenAPI 3.1 Spec:** https://stofscout.nl/openapi.json
 - **LLM Guide (`llms.txt`):** https://stofscout.nl/llms.txt
 - **Dutch Robot Vacuum Market Index (CSV, CC BY 4.0):** https://stofscout.nl/cijfers/csv (mirrored monthly in [`data/robotstofzuiger-marktcijfers.csv`](data/robotstofzuiger-marktcijfers.csv))
@@ -13,6 +16,24 @@ Live Dutch robot vacuum price comparison across Dutch web shops, with daily pric
 Built and maintained by [Tech by Build](https://techbybuild.com) (Amsterdam, Netherlands). Sister project of [Vinylscout](https://github.com/techbybuild/vinylscout-mcp).
 
 ---
+
+## Stofscout REST API and CLI
+
+Use the read-only REST API under `/api/v1` with no API key. The sandbox at `/api/v1/sandbox` uses fixed example data.
+
+```sh
+curl -fsS 'https://stofscout.nl/api/v1/sandbox/model?slug=voorbeeld-a'
+```
+
+Install the official CLI from this Homebrew tap and try the sandbox.
+
+```sh
+brew tap techbybuild/stofscout-mcp https://github.com/techbybuild/stofscout-mcp
+brew install techbybuild/stofscout-mcp/stofscout
+stofscout --sandbox model slug=voorbeeld-a
+```
+
+See the [CLI guide](https://stofscout.nl/developers/cli) for npm installation and Homebrew formula trust.
 
 ## Connect the Remote MCP Server
 
@@ -39,6 +60,7 @@ https://stofscout.nl/mcp
 ```bash
 curl -s -X POST https://stofscout.nl/mcp \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
@@ -46,6 +68,7 @@ curl -s -X POST https://stofscout.nl/mcp \
 # Find robot vacuums under 8 cm high and under € 500
 curl -s -X POST https://stofscout.nl/mcp \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"zoek_robotstofzuigers","arguments":{"max_hoogte_cm":8,"max_prijs":500,"limiet":5}}}'
 ```
 
