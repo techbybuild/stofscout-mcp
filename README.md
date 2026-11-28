@@ -1,6 +1,7 @@
 # Stofscout MCP Server & Public Data
 
 [![techbybuild/stofscout-mcp MCP server](https://glama.ai/mcp/servers/techbybuild/stofscout-mcp/badges/score.svg)](https://glama.ai/mcp/servers/techbybuild/stofscout-mcp)
+[![Stofscout MCP connector](https://glama.ai/mcp/connectors/io.github.techbybuild/stofscout-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.techbybuild/stofscout-mcp)
 
 Live Dutch robot vacuum price comparison across Dutch web shops, with daily price history, manufacturer-sourced specs, verified compatible spare parts, and daily deals — accessible via a **free, public, read-only remote MCP server** with zero authentication required.
 
