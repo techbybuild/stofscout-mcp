@@ -35,7 +35,11 @@ brew install techbybuild/stofscout/stofscout
 stofscout --sandbox model slug=voorbeeld-a
 ```
 
-See the [CLI guide](https://stofscout.nl/developers/cli) for npm installation and Homebrew formula trust.
+The CLI is also available on npm. See the [CLI guide](https://stofscout.nl/developers/cli) for setup details.
+
+```sh
+npx -y @stofscout/cli --sandbox model slug=voorbeeld-a
+```
 
 ## Connect the Remote MCP Server
 
@@ -53,6 +57,21 @@ https://stofscout.nl/mcp
   "mcpServers": {
     "stofscout": {
       "url": "https://stofscout.nl/mcp"
+    }
+  }
+}
+```
+
+### Local stdio via npm
+
+For clients that launch a local MCP command, use the [Stofscout stdio bridge](https://www.npmjs.com/package/@stofscout/mcp). It requires Node.js 22 or later.
+
+```json
+{
+  "mcpServers": {
+    "stofscout": {
+      "command": "npx",
+      "args": ["-y", "@stofscout/mcp"]
     }
   }
 }
@@ -81,10 +100,11 @@ curl -s -X POST https://stofscout.nl/mcp \
 | Tool | Description |
 | :--- | :--- |
 | `zoek_robotstofzuigers` | Search and filter robot vacuums sold in the Netherlands by brand, max price (EUR incl. shipping), suction (Pa), max height (cm), threshold climbing (mm), noise (dB), runtime (min), or checked features (self-emptying, mopping, mop washing/drying, LiDAR, water connection). |
-| `model_details` | Get live per-shop prices (incl. Dutch shipping & delivery time), 90-day deal check, verified specifications with manufacturer source URLs and check dates, official PDF manual link, and compatible parts count for one model. |
-| `vergelijk_modellen` | Compare any two robot vacuums side by side on live price, price gap, shared shops in stock, and differences in checked specifications. |
+| `model_details` | Get current prices including shipping, delivery estimates, sourced specifications, compatible parts count, and a 90-day deal summary for one known model. |
+| `haal_prijsverloop` | Get the lowest recorded item price per day for one model, excluding shipping. Defaults to 90 days and supports up to 365. |
+| `vergelijk_modellen` | Compare exactly two models by cheapest current total price, number of shops with stock, and differences in verified specifications. |
 | `zoek_onderdelen` | Find verified compatible replacement parts (dust bags, filters, main brushes, side brushes, mop pads, maintenance kits) with per-piece pricing for one model. |
-| `aanbiedingen` | Get today's verified deals and genuine price drops at Dutch web shops (compared against earlier readings or a second shop). |
+| `aanbiedingen` | Find verified offers and price drops across models, with optional brand and price filters. |
 | `marktcijfers` | Get the live Dutch robot vacuum market index (model count, min/median/max price, price bands, checked feature medians, suction distribution, and cross-shop price spread; CC BY 4.0). |
 
 Every HTML page on `stofscout.nl` also returns clean Markdown when requested with `Accept: text/markdown`.

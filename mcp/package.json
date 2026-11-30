@@ -1,0 +1,35 @@
+{
+  "name": "@stofscout/mcp",
+  "version": "1.0.2",
+  "description": "Stdio bridge for Stofscout's public MCP server for Dutch robot vacuum prices, specifications, and parts.",
+  "keywords": [
+    "stofscout",
+    "mcp",
+    "robot-vacuum",
+    "price-comparison",
+    "netherlands"
+  ],
+  "homepage": "https://stofscout.nl/developers/mcp",
+  "bugs": {
+    "email": "mail@techbybuild.com"
+  },
+  "author": "Tech by Build (https://techbybuild.com)",
+  "license": "MIT",
+  "bin": {
+    "stofscout-mcp": "stofscout-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "stofscout-mcp.mjs"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techbybuild/stofscout-mcp.git",
+    "directory": "mcp"
+  }
+}
