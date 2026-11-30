@@ -8,11 +8,20 @@
     "url": "https://github.com/techbybuild/stofscout-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://stofscout.nl/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://stofscout.nl/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
     }
   ]
 }

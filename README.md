@@ -1,7 +1,7 @@
 # Stofscout MCP Server & Public Data
 
 [![techbybuild/stofscout-mcp MCP server](https://glama.ai/mcp/servers/techbybuild/stofscout-mcp/badges/score.svg)](https://glama.ai/mcp/servers/techbybuild/stofscout-mcp)
-[![Stofscout MCP connector](https://glama.ai/mcp/connectors/io.github.techbybuild/stofscout-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.techbybuild/stofscout-mcp)
+[![Stofscout MCP connector](https://img.shields.io/badge/Glama-MCP%20connector-blue)](https://glama.ai/mcp/connectors/io.github.techbybuild/stofscout-mcp)
 
 Live Dutch robot vacuum price comparison across Dutch web shops, with daily price history, manufacturer-sourced specs, verified compatible spare parts, and daily deals — accessible via a **free, public, read-only remote MCP server** with zero authentication required.
 
@@ -106,3 +106,7 @@ Every HTML page on `stofscout.nl` also returns clean Markdown when requested wit
 - Prices are in EUR including stated Dutch shipping and are refreshed daily — always mention the date and note that the shop's own checkout price is authoritative.
 - Unchecked specifications are intentionally left empty rather than guessed; do not extrapolate missing values.
 - Stofscout writes no editorial reviews and gives no subjective ratings; link users to the canonical `https://stofscout.nl/robotstofzuiger/{slug}` or `https://stofscout.nl/vergelijk/{a}-vs-{b}` URLs returned by the tools.
+
+## License
+
+Documentation, examples, configuration, and scripts are covered by the [MIT license](./LICENSE). The Dutch robot vacuum market index is available under [CC BY 4.0](./data/LICENSE.md).
