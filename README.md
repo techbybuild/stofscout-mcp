@@ -3,7 +3,7 @@
 [![techbybuild/stofscout-mcp MCP server](https://glama.ai/mcp/servers/techbybuild/stofscout-mcp/badges/score.svg)](https://glama.ai/mcp/servers/techbybuild/stofscout-mcp)
 [![Stofscout MCP connector](https://img.shields.io/badge/Glama-MCP%20connector-blue)](https://glama.ai/mcp/connectors/io.github.techbybuild/stofscout-mcp)
 
-Live Dutch robot vacuum price comparison across Dutch web shops, with daily price history, manufacturer-sourced specs, verified compatible spare parts, and daily deals — accessible via a **free, public, read-only remote MCP server** with zero authentication required.
+Live Dutch robot and stick vacuum price comparison across Dutch web shops, with daily price history, sourced specs, verified compatible spare parts, and daily deals — accessible via a **free, public, read-only remote MCP server** with zero authentication required.
 
 - **Website:** https://stofscout.nl
 - **Remote MCP Server (Streamable HTTP):** `https://stofscout.nl/mcp`
@@ -39,6 +39,7 @@ The CLI is also available on npm. See the [CLI guide](https://stofscout.nl/devel
 
 ```sh
 npx -y @stofscout/cli --sandbox model slug=voorbeeld-a
+npx -y @stofscout/cli steelstofzuigers merk=dyson min_accuduur_min=60
 ```
 
 ## Connect the Remote MCP Server
@@ -100,12 +101,15 @@ curl -s -X POST https://stofscout.nl/mcp \
 | Tool | Description |
 | :--- | :--- |
 | `zoek_robotstofzuigers` | Search and filter robot vacuums sold in the Netherlands by brand, max price (EUR incl. shipping), suction (Pa), max height (cm), threshold climbing (mm), noise (dB), runtime (min), or checked features (self-emptying, mopping, mop washing/drying, LiDAR, water connection). |
+| `zoek_steelstofzuigers` | Search stick vacuums by model, brand, EAN, price, runtime, air watts, weight, mopping or HEPA filtration. |
 | `model_details` | Get current prices including shipping, delivery estimates, sourced specifications, compatible parts count, and a 90-day deal summary for one known model. |
 | `haal_prijsverloop` | Get the lowest recorded item price per day for one model, excluding shipping. Defaults to 90 days and supports up to 365. |
-| `vergelijk_modellen` | Compare exactly two models by cheapest current total price, number of shops with stock, and differences in verified specifications. |
+| `vergelijk_modellen` | Compare two models in the same category by cheapest current total price, number of shops with stock, and differences in verified specifications. |
 | `zoek_onderdelen` | Find verified compatible replacement parts (dust bags, filters, main brushes, side brushes, mop pads, maintenance kits) with per-piece pricing for one model. |
 | `aanbiedingen` | Find verified offers and price drops across models, with optional brand and price filters. |
 | `marktcijfers` | Get the live Dutch robot vacuum market index (model count, min/median/max price, price bands, checked feature medians, suction distribution, and cross-shop price spread; CC BY 4.0). |
+
+Use the slug returned by search, including the `steel-` prefix. For stick deals and statistics, pass `{"soort":"steelstofzuiger"}`. The default is robot vacuums. The downloadable market CSV covers robots.
 
 Every HTML page on `stofscout.nl` also returns clean Markdown when requested with `Accept: text/markdown`.
 

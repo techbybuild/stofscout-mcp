@@ -1,13 +1,15 @@
 {
   "name": "@stofscout/mcp",
-  "version": "1.0.2",
-  "description": "Stdio bridge for Stofscout's public MCP server for Dutch robot vacuum prices, specifications, and parts.",
+  "version": "1.1.0",
+  "description": "Stdio bridge for Stofscout's public MCP server for Dutch robot and stick vacuum prices, specifications, and parts.",
   "keywords": [
     "stofscout",
     "mcp",
     "robot-vacuum",
     "price-comparison",
-    "netherlands"
+    "netherlands",
+    "steelstofzuiger",
+    "stick-vacuum"
   ],
   "homepage": "https://stofscout.nl/developers/mcp",
   "bugs": {
